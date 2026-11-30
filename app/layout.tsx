@@ -1,103 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
-import { Inter, Newsreader } from "next/font/google";
+import Link from "next/link";
+import { Brand, Header } from "./site-chrome";
+import { description, services, siteUrl } from "./content";
 import "./globals.css";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { site } from "@/content/site";
-import { organizationSchema, websiteSchema } from "@/lib/seo";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["300", "400"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: "VMH Group — Market Research, Analytics and Evidence for Better Decisions",
-    template: "%s",
-  },
-  description: site.description,
-  applicationName: site.name,
-  authors: [{ name: site.name }],
-  creator: site.name,
-  publisher: site.name,
-  keywords: [
-    "market research company",
-    "qualitative research",
-    "quantitative research",
-    "panel research",
-    "CATI market research",
-    "CAWI market research",
-    "mystery audit",
-    "healthcare market research",
-    "consumer insights",
-  ],
-  alternates: { canonical: "/" },
-  formatDetection: { telephone: false, address: false, email: false },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: site.locale,
-    url: site.url,
-    title: "VMH Group — Market Research, Analytics and Evidence for Better Decisions",
-    description: site.description,
-    images: [
-      {
-        url: "/images/hero-boardroom.jpg",
-        width: 1392,
-        height: 752,
-        alt: "VMH Group research team reviewing study findings",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "VMH Group — Market Research, Analytics and Evidence",
-    description: site.description,
-    images: ["/images/hero-boardroom.jpg"],
-  },
-  robots: { index: true, follow: true },
+  metadataBase: new URL(siteUrl),
+  title: { default: "VMH Group | Global Market Research & Insights", template: "%s | VMH Group" },
+  description,
+  openGraph: { type: "website", siteName: "VMH Group", description, images: ["/images/research-team.webp"] },
+  twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#071E2A",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#101931" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: ReactNode }>) {
-  return (
-    <html lang="en-GB" className={`${inter.variable} ${newsreader.variable}`}>
-      <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-ink-900 focus:px-5 focus:py-3 focus:text-sm focus:text-sand-50"
-        >
-          Skip to content
-        </a>
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationSchema(), websiteSchema()]),
-          }}
-        />
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en">
+    <body>
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <Header />
+      <main id="main-content">{children}</main>
+      <footer className="footer">
+        <div className="wrap">
+          <div className="footer-columns">
+            <div><Brand /><p>Global market research, fieldwork and analytics for better business decisions.</p></div>
+            <div><h2>Research services</h2><div className="footer-services">{services.map(({ slug, name }) => <Link key={slug} href={`/services/${slug}`}>{name}</Link>)}</div></div>
+            <div><h2>Company</h2><Link href="/about">About VMH Group</Link><Link href="/methodology">Our methodology</Link><Link href="/insights">Insights</Link><Link href="/contact">Contact</Link><Link href="/contact?type=panel">Join our panel</Link></div>
+          </div>
+          <div className="footer-end"><span>© {new Date().getFullYear()} VMH Group</span><div><Link href="/privacy-policy">Privacy</Link><Link href="/terms-and-conditions">Terms</Link><Link href="/cookie-policy">Cookies</Link></div></div>
+        </div>
+      </footer>
+    </body>
+  </html>;
 }
