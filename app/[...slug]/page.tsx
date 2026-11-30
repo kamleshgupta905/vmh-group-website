@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { articles, industries, researchProcess, services } from "../content";
@@ -17,6 +18,7 @@ const pages = {
 };
 
 type Route = { params: Promise<{ slug: string[] }> };
+const serviceImages = ["interview", "collaboration", "technology", "research", "analytics", "healthcare", "consumer", "analytics"];
 const pageKeys = Object.keys(pages) as (keyof typeof pages)[];
 
 export function generateStaticParams() {
@@ -53,6 +55,7 @@ export default async function InteriorPage({ params }: Route) {
       <h1>{service?.name || article?.name || landing?.title}</h1><p>{service?.summary || article?.text || landing?.text}</p>
     </div></section>
     <section className="section wrap">
+      {(service || article || section === "about" || section === "industries") && <div className="interior-photo"><Image src={`/images/${service ? serviceImages[services.indexOf(service)] : section === "about" ? "research" : section === "industries" ? "consumer" : "collaboration"}.webp`} alt={service?.name || article?.name || landing?.title || "Market research"} fill sizes="(max-width: 700px) 100vw, 90vw" /></div>}
       {service && <div className="story"><span className="icon-box"><service.icon size={26} /></span><h2>How it works</h2><p>{service.intro}</p><h2>What the study can include</h2><ul>{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><Link className="text-link" href="/services">View all research services</Link></div>}
       {article && <article className="story"><p className="eyebrow">{article.category}</p>{article.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link className="text-link" href="/insights">Back to all insights</Link></article>}
       {landing && section === "services" && <div className="service-grid">{services.map(({ slug, name, summary, icon: Icon }) => <Link key={slug} className="service-card" href={`/services/${slug}`}><span className="icon-box"><Icon size={26} /></span><h2>{name}</h2><p>{summary}</p><ArrowUpRight className="card-link" size={19} aria-hidden="true" /></Link>)}</div>}
