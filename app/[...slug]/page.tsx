@@ -1,24 +1,70 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { Check, Compass, ShieldCheck, UsersRound } from "lucide-react";
 import { articles, industries, researchProcess, services } from "../content";
 import { CallToAction } from "../call-to-action";
+import { Reveal, MovingPhoto } from "../motion";
+import { PageHero, PhotoCard } from "../page-components";
+import {
+  articlePhotos,
+  industryPhotos,
+  processPhotos,
+  servicePhotos,
+} from "../visuals";
 
 const pages = {
-  about: { title: "About VMH Group", text: "We help teams make decisions with research designed around their audiences, questions and markets." },
-  services: { title: "Research services", text: "Explore ways to recruit, listen, measure and interpret evidence across markets." },
-  methodology: { title: "Our methodology", text: "A clear process for choosing the right evidence, collecting it consistently and putting the findings to work." },
-  industries: { title: "Industries we serve", text: "Choose a research approach that reflects how people make decisions in your market." },
-  insights: { title: "Research insights", text: "Practical perspectives on research design, sampling and fieldwork." },
-  "privacy-policy": { title: "Privacy", text: "How this website handles information you provide through the research enquiry form." },
-  "terms-and-conditions": { title: "Website terms", text: "This site describes VMH Group’s market research capabilities and lets you prepare a project brief." },
-  "cookie-policy": { title: "Cookies", text: "This website does not set advertising or analytics cookies." },
+  about: {
+    title: "People first. Evidence always.",
+    text: "We help teams make decisions with research designed around their audiences, questions and markets.",
+    image: "workshop",
+    label: "About VMH Group",
+  },
+  services: {
+    title: "Your question. Our research expertise.",
+    text: "Explore ways to recruit, listen, measure and interpret evidence across markets.",
+    image: "research",
+    label: "Research services",
+  },
+  methodology: {
+    title: "A clear path to better decisions.",
+    text: "A considered process for choosing the right evidence, collecting it consistently and putting the findings to work.",
+    image: "analytics",
+    label: "Our methodology",
+  },
+  industries: {
+    title: "Understand the world your audience lives in.",
+    text: "Choose a research approach that reflects how people make decisions in your market.",
+    image: "collaboration",
+    label: "Industries we serve",
+  },
+  insights: {
+    title: "Perspectives that move research forward.",
+    text: "Practical thinking on research design, sampling and fieldwork.",
+    image: "interview",
+    label: "Research insights",
+  },
+  "privacy-policy": {
+    title: "Privacy",
+    text: "How this website handles information you provide through the research enquiry form.",
+    image: "",
+    label: "Privacy",
+  },
+  "terms-and-conditions": {
+    title: "Website terms",
+    text: "This site describes VMH Group’s market research capabilities and lets you prepare a project brief.",
+    image: "",
+    label: "Website terms",
+  },
+  "cookie-policy": {
+    title: "Cookies",
+    text: "This website does not set advertising or analytics cookies.",
+    image: "",
+    label: "Cookies",
+  },
 };
 
 type Route = { params: Promise<{ slug: string[] }> };
-const serviceImages = ["interview", "collaboration", "technology", "research", "analytics", "healthcare", "consumer", "analytics"];
 const pageKeys = Object.keys(pages) as (keyof typeof pages)[];
 
 export function generateStaticParams() {
@@ -32,41 +78,457 @@ export function generateStaticParams() {
 
 function resolvePage(parts: string[]) {
   const [section, key] = parts;
-  const landing = parts.length === 1 && pageKeys.includes(section as keyof typeof pages) ? pages[section as keyof typeof pages] : undefined;
-  const service = parts.length === 2 && section === "services" ? services.find(({ slug }) => slug === key) : undefined;
-  const article = parts.length === 2 && section === "insights" ? articles.find(({ slug }) => slug === key) : undefined;
+  const landing =
+    parts.length === 1 && pageKeys.includes(section as keyof typeof pages)
+      ? pages[section as keyof typeof pages]
+      : undefined;
+  const service =
+    parts.length === 2 && section === "services"
+      ? services.find(({ slug }) => slug === key)
+      : undefined;
+  const article =
+    parts.length === 2 && section === "insights"
+      ? articles.find(({ slug }) => slug === key)
+      : undefined;
   return { section, landing, service, article };
 }
 
 export async function generateMetadata({ params }: Route): Promise<Metadata> {
   const { slug } = await params;
   const { landing, service, article } = resolvePage(slug);
-  return { title: landing?.title || service?.name || article?.name, description: landing?.text || service?.summary || article?.text, alternates: { canonical: `/${slug.join("/")}` } };
+  return {
+    title: landing?.label || service?.name || article?.name,
+    description: landing?.text || service?.summary || article?.text,
+    alternates: { canonical: `/${slug.join("/")}` },
+  };
 }
 
 export default async function InteriorPage({ params }: Route) {
   const { slug } = await params;
-  if (slug.join("/") === "services/cati-operations") permanentRedirect("/services/cati-market-research");
+  if (slug.join("/") === "services/cati-operations")
+    permanentRedirect("/services/cati-market-research");
   const { section, landing, service, article } = resolvePage(slug);
   if (!landing && !service && !article) notFound();
-  return <>
-    <section className="interior-hero"><div className="wrap">
-      <p className="breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span>{service ? <Link href="/services">Research services</Link> : article ? <Link href="/insights">Insights</Link> : <span>{landing?.title}</span>}</p>
-      <h1>{service?.name || article?.name || landing?.title}</h1><p>{service?.summary || article?.text || landing?.text}</p>
-    </div></section>
-    <section className="section wrap">
-      {(service || article || section === "about" || section === "industries") && <div className="interior-photo"><Image src={`/images/${service ? serviceImages[services.indexOf(service)] : section === "about" ? "research" : section === "industries" ? "consumer" : "collaboration"}.webp`} alt={service?.name || article?.name || landing?.title || "Market research"} fill sizes="(max-width: 700px) 100vw, 90vw" /></div>}
-      {service && <div className="story"><span className="icon-box"><service.icon size={26} /></span><h2>How it works</h2><p>{service.intro}</p><h2>What the study can include</h2><ul>{service.methods.map((method) => <li key={method}>{method}</li>)}</ul><Link className="text-link" href="/services">View all research services</Link></div>}
-      {article && <article className="story"><p className="eyebrow">{article.category}</p>{article.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link className="text-link" href="/insights">Back to all insights</Link></article>}
-      {landing && section === "services" && <div className="service-grid">{services.map(({ slug, name, summary, icon: Icon }) => <Link key={slug} className="service-card" href={`/services/${slug}`}><span className="icon-box"><Icon size={26} /></span><h2>{name}</h2><p>{summary}</p><ArrowUpRight className="card-link" size={19} aria-hidden="true" /></Link>)}</div>}
-      {landing && section === "industries" && <div className="article-grid">{industries.map(({ name, text }) => <div className="article-card" key={name}><h2>{name}</h2><p>{text}</p></div>)}</div>}
-      {landing && section === "methodology" && <ol className="process-list">{researchProcess.map(({ name, text }) => <li key={name}><h2>{name}</h2><p>{text}</p></li>)}</ol>}
-      {landing && section === "insights" && <div className="article-grid">{articles.map(({ slug, name, category, text }) => <Link className="article-card" key={slug} href={`/insights/${slug}`}><span>{category}</span><h2>{name}</h2><p>{text}</p><ArrowUpRight size={20} aria-hidden="true" /></Link>)}</div>}
-      {landing && section === "about" && <div className="story"><h2>Market research from brief to findings</h2><p>VMH Group brings together qualitative research, survey fieldwork, audience recruitment and analysis. We help you decide which approach fits your question and turn the findings into evidence you can use.</p><p>We cover consumer, business and healthcare audiences with study-specific screening and checks throughout fieldwork.</p><Link className="text-link" href="/services">See our research services</Link></div>}
-      {landing && section === "privacy-policy" && <div className="story"><p>The brief builder uses the details you enter to prepare a file on your device. Where online delivery is enabled, submitting the form sends your details and brief to VMH Group so the team can respond. Please keep sensitive personal, patient or respondent information out of the brief.</p></div>}
-      {landing && section === "terms-and-conditions" && <div className="story"><p>Service descriptions are for general information. The scope, timing, costs and research requirements for a specific project are agreed separately.</p></div>}
-      {landing && section === "cookie-policy" && <div className="story"><p>The public pages and brief builder work without an account. A hosting provider may process technical request data to serve the site and prevent abuse.</p></div>}
-    </section>
-    {!section.endsWith("policy") && section !== "terms-and-conditions" && <CallToAction service={service?.slug} />}
-  </>;
+  const legal =
+    section.endsWith("policy") || section === "terms-and-conditions";
+  const serviceIndex = service ? services.indexOf(service) : 0;
+  const articleIndex = article ? articles.indexOf(article) : 0;
+
+  if (legal && landing) {
+    const legalText: Record<string, string> = {
+      "privacy-policy":
+        "The brief builder uses the details you enter to prepare a file on your device. Where online delivery is enabled, submitting the form sends your details and brief to VMH Group so the team can respond. Please keep sensitive personal, patient or respondent information out of the brief.",
+      "terms-and-conditions":
+        "Service descriptions are for general information. The scope, timing, costs and research requirements for a specific project are agreed separately.",
+      "cookie-policy":
+        "The public pages and brief builder work without an account. A hosting provider may process technical request data to serve the site and prevent abuse.",
+    };
+    return (
+      <>
+        <section className="interior-hero">
+          <Reveal className="wrap">
+            <p className="breadcrumb">
+              <Link href="/">Home</Link>
+            </p>
+            <h1>{landing.title}</h1>
+            <p>{landing.text}</p>
+          </Reveal>
+        </section>
+        <section className="section wrap">
+          <Reveal className="story">
+            <p>{legalText[section]}</p>
+          </Reveal>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <PageHero
+        title={service?.name || article?.name || landing!.title}
+        text={service?.summary || article?.text || landing!.text}
+        image={
+          service
+            ? servicePhotos[serviceIndex]
+            : article
+              ? articlePhotos[articleIndex]
+              : landing!.image
+        }
+        category={
+          service
+            ? "Research services"
+            : article
+              ? article.category
+              : landing!.label
+        }
+        parent={
+          service
+            ? { href: "/services", name: "All services" }
+            : article
+              ? { href: "/insights", name: "Insights" }
+              : undefined
+        }
+      />
+
+      {service && (
+        <>
+          <section className="section wrap editorial-split">
+            <Reveal>
+              <p className="eyebrow">A CLOSER LOOK</p>
+              <h2>Research with a purpose.</h2>
+              <p>{service.intro}</p>
+              <Link
+                href={`/contact?service=${service.slug}`}
+                className="button primary"
+              >
+                Discuss Your Study
+              </Link>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <MovingPhoto
+                src={`/images/${serviceIndex === 5 ? "laboratory" : "workshop"}.webp`}
+                alt={
+                  serviceIndex === 5
+                    ? "Laboratory research environment"
+                    : "A research team discussing the study approach"
+                }
+              />
+            </Reveal>
+          </section>
+          <section className="section soft-section">
+            <div className="wrap">
+              <Reveal className="section-heading">
+                <div>
+                  <p className="eyebrow">STUDY CAPABILITIES</p>
+                  <h2>Built around your brief.</h2>
+                </div>
+                <p>
+                  Agree the methods, audience and deliverables that your
+                  decision requires.
+                </p>
+              </Reveal>
+              <div className="method-grid">
+                {service.methods.map((method, index) => (
+                  <Reveal key={method} delay={index * 0.08}>
+                    <div className="method-card">
+                      <Check />
+                      <h3>{method}</h3>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="section wrap">
+            <Reveal className="section-heading">
+              <div>
+                <p className="eyebrow">CONNECTED EXPERTISE</p>
+                <h2>Explore related services.</h2>
+              </div>
+              <Link href="/services" className="text-link">
+                View All Services
+              </Link>
+            </Reveal>
+            <div className="two-photo-grid">
+              {[1, 2].map((offset) => {
+                const index = (serviceIndex + offset) % services.length;
+                const related = services[index];
+                return (
+                  <Reveal key={related.slug} delay={offset * 0.08}>
+                    <PhotoCard
+                      href={`/services/${related.slug}`}
+                      image={servicePhotos[index]}
+                      title={related.name}
+                      text={related.summary}
+                    />
+                  </Reveal>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      )}
+
+      {article && (
+        <>
+          <section className="section wrap article-reading">
+            <Reveal>
+              <article className="story">
+                <p className="eyebrow">{article.category}</p>
+                <h2>Putting the idea into practice.</h2>
+                {article.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <Link href="/insights" className="text-link">
+                  Back to All Insights
+                </Link>
+              </article>
+            </Reveal>
+            <Reveal className="article-aside" delay={0.12}>
+              <MovingPhoto
+                src="/images/workshop.webp"
+                alt="Colleagues exploring a research question"
+              />
+              <h3>A question worth exploring?</h3>
+              <p>
+                Talk to us about the audience and evidence your project needs.
+              </p>
+              <Link href="/contact" className="text-link">
+                Discuss Your Research
+              </Link>
+            </Reveal>
+          </section>
+          <section className="section soft-section">
+            <div className="wrap">
+              <Reveal className="section-heading">
+                <h2>Keep exploring.</h2>
+              </Reveal>
+              <div className="two-photo-grid">
+                {articles
+                  .filter((item) => item.slug !== article.slug)
+                  .slice(0, 2)
+                  .map((item) => (
+                    <Reveal key={item.slug}>
+                      <PhotoCard
+                        href={`/insights/${item.slug}`}
+                        image={articlePhotos[articles.indexOf(item)]}
+                        title={item.name}
+                        text={item.text}
+                        category={item.category}
+                        action="Read Insight"
+                      />
+                    </Reveal>
+                  ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {landing && section === "services" && (
+        <section className="section wrap">
+          <Reveal className="section-heading">
+            <div>
+              <p className="eyebrow">OUR CAPABILITIES</p>
+              <h2>From listening to understanding.</h2>
+            </div>
+            <p>
+              Combine services or choose focused support at the stage you need.
+            </p>
+          </Reveal>
+          <div className="two-photo-grid">
+            {services.map((item, index) => (
+              <Reveal key={item.slug} delay={(index % 2) * 0.1}>
+                <PhotoCard
+                  href={`/services/${item.slug}`}
+                  image={servicePhotos[index]}
+                  title={item.name}
+                  text={item.summary}
+                  action="Explore Service"
+                />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {landing && section === "industries" && (
+        <section className="section wrap industry-stories">
+          {industries.map((industry, index) => (
+            <div
+              className={`editorial-split ${index % 2 ? "reverse-split" : ""}`}
+              key={industry.name}
+            >
+              <Reveal>
+                <MovingPhoto
+                  src={`/images/${industryPhotos[index]}.webp`}
+                  alt={industry.name}
+                />
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="eyebrow">AUDIENCE PERSPECTIVES</p>
+                <h2>{industry.name}</h2>
+                <p>{industry.text}</p>
+                <p>
+                  Shape the study around who you need to hear from, the
+                  questions you need answered and the context in which decisions
+                  are made.
+                </p>
+                <Link href="/contact" className="button primary">
+                  Plan Your Research
+                </Link>
+              </Reveal>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {landing && section === "methodology" && (
+        <>
+          <section className="section wrap">
+            <Reveal className="center-heading">
+              <p className="eyebrow">FROM BRIEF TO FINDINGS</p>
+              <h2>Considered at every stage.</h2>
+              <p>
+                Each stage connects the business question to the evidence your
+                team can act on.
+              </p>
+            </Reveal>
+            <div className="two-photo-grid">
+              {researchProcess.map((stage, index) => (
+                <Reveal key={stage.name} delay={(index % 2) * 0.1}>
+                  <div className="visual-article process-photo-card">
+                    <MovingPhoto
+                      src={`/images/${processPhotos[index]}.webp`}
+                      alt={stage.name}
+                    />
+                    <div className="article-body">
+                      <h3>{stage.name}</h3>
+                      <p>{stage.text}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+          <section className="section soft-section">
+            <div className="wrap editorial-split">
+              <Reveal>
+                <p className="eyebrow">QUALITY THROUGHOUT</p>
+                <h2>Confidence comes from care.</h2>
+                <p>
+                  Set screening criteria before recruitment, monitor fieldwork
+                  as it happens and explain the limits of the evidence alongside
+                  the findings.
+                </p>
+                <Link href="/services" className="text-link">
+                  Explore Research Services
+                </Link>
+              </Reveal>
+              <Reveal>
+                <MovingPhoto
+                  src="/images/analytics.webp"
+                  alt="Research data prepared for analysis"
+                />
+              </Reveal>
+            </div>
+          </section>
+        </>
+      )}
+
+      {landing && section === "insights" && (
+        <section className="section wrap">
+          <Reveal className="section-heading">
+            <div>
+              <p className="eyebrow">FROM THE RESEARCH DESK</p>
+              <h2>Ideas for your next study.</h2>
+            </div>
+          </Reveal>
+          <div className="two-photo-grid">
+            {articles.map((item, index) => (
+              <Reveal key={item.slug} delay={(index % 2) * 0.1}>
+                <PhotoCard
+                  href={`/insights/${item.slug}`}
+                  image={articlePhotos[index]}
+                  title={item.name}
+                  text={item.text}
+                  category={item.category}
+                  action="Read Insight"
+                />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {landing && section === "about" && (
+        <>
+          <section className="section wrap editorial-split">
+            <Reveal>
+              <p className="eyebrow">WHO WE ARE</p>
+              <h2>Curiosity with a clear purpose.</h2>
+              <p>
+                VMH Group brings together qualitative research, survey
+                fieldwork, audience recruitment and analysis. We help you decide
+                which approach fits your question and turn the findings into
+                evidence you can use.
+              </p>
+              <p>
+                We cover consumer, business and healthcare audiences with
+                study-specific screening and checks throughout fieldwork.
+              </p>
+              <Link href="/services" className="button primary">
+                Discover Our Services
+              </Link>
+            </Reveal>
+            <Reveal>
+              <MovingPhoto
+                src="/images/interview.webp"
+                alt="Professionals listening and exchanging perspectives"
+              />
+            </Reveal>
+          </section>
+          <section className="section soft-section">
+            <div className="wrap">
+              <Reveal className="center-heading">
+                <p className="eyebrow">HOW WE WORK</p>
+                <h2>A thoughtful research partner.</h2>
+              </Reveal>
+              <div className="method-grid">
+                {[
+                  {
+                    name: "Listen closely",
+                    text: "Understand the decision before designing the study.",
+                    Icon: UsersRound,
+                  },
+                  {
+                    name: "Work with care",
+                    text: "Build screening, monitoring and review into fieldwork.",
+                    Icon: ShieldCheck,
+                  },
+                  {
+                    name: "Make it clear",
+                    text: "Explain what the findings mean and where their limits lie.",
+                    Icon: Compass,
+                  },
+                ].map(({ name, text, Icon }, index) => (
+                  <Reveal key={name} delay={index * 0.1}>
+                    <div className="method-card">
+                      <Icon />
+                      <h3>{name}</h3>
+                      <p>{text}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="section wrap editorial-split reverse-split">
+            <Reveal>
+              <MovingPhoto
+                src="/images/collaboration.webp"
+                alt="A team combining different perspectives"
+              />
+            </Reveal>
+            <Reveal>
+              <p className="eyebrow">PERSPECTIVES THAT MATTER</p>
+              <h2>Your audience. In context.</h2>
+              <p>
+                From everyday consumer choices to specialist professional
+                decisions, research becomes more useful when it reflects the
+                environment in which people live and work.
+              </p>
+              <Link href="/industries" className="text-link">
+                Explore Our Industries
+              </Link>
+            </Reveal>
+          </section>
+        </>
+      )}
+      <Reveal>
+        <CallToAction service={service?.slug} />
+      </Reveal>
+    </>
+  );
 }
