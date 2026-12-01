@@ -25,15 +25,15 @@ export default async function Contact({
       <PageHero
         title={
           panel
-            ? "Your perspective matters."
-            : "Every great study starts with a conversation."
+            ? "Join Our Research Panel"
+            : "Discuss Your Research Requirements"
         }
         text={
           panel
             ? "Tell us a little about yourself and your interest in taking part in research."
             : "Tell us what you need to learn, who you need to reach and when you need answers."
         }
-        image={panel ? "interview" : "workshop"}
+        image={panel ? "panel-hero" : "contact-hero"}
         category={panel ? "Join our research panel" : "Contact VMH Group"}
       />
       <section className="wrap section contact-grid enriched-contact">
@@ -50,7 +50,7 @@ export default async function Contact({
               : "Helpful details include your business question, target audience, markets and desired timeline."}
           </p>
           <MovingPhoto
-            src={`/images/${panel ? "collaboration" : "fieldwork"}.webp`}
+            src={`/images/${panel ? "panel-detail" : "contact-detail"}.webp`}
             alt="Professionals working through research questions"
           />
           <h3>

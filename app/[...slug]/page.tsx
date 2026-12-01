@@ -6,42 +6,37 @@ import { articles, industries, researchProcess, services } from "../content";
 import { CallToAction } from "../call-to-action";
 import { Reveal, MovingPhoto } from "../motion";
 import { PageHero, PhotoCard } from "../page-components";
-import {
-  articlePhotos,
-  industryPhotos,
-  processPhotos,
-  servicePhotos,
-} from "../visuals";
+import { articlePhotos, industryPhotos, processPhotos } from "../visuals";
 
 const pages = {
   about: {
-    title: "People first. Evidence always.",
+    title: "About VMH Group",
     text: "We help teams make decisions with research designed around their audiences, questions and markets.",
-    image: "workshop",
+    image: "about-hero",
     label: "About VMH Group",
   },
   services: {
-    title: "Your question. Our research expertise.",
+    title: "Market Research Services",
     text: "Explore ways to recruit, listen, measure and interpret evidence across markets.",
-    image: "research",
+    image: "directory-hero",
     label: "Research services",
   },
   methodology: {
-    title: "A clear path to better decisions.",
+    title: "Our Research Approach",
     text: "A considered process for choosing the right evidence, collecting it consistently and putting the findings to work.",
-    image: "analytics",
+    image: "methodology-hero",
     label: "Our methodology",
   },
   industries: {
-    title: "Understand the world your audience lives in.",
+    title: "Industries & Research Audiences",
     text: "Choose a research approach that reflects how people make decisions in your market.",
-    image: "collaboration",
+    image: "industries-hero",
     label: "Industries we serve",
   },
   insights: {
-    title: "Perspectives that move research forward.",
+    title: "Research Methods & Insights",
     text: "Practical thinking on research design, sampling and fieldwork.",
-    image: "interview",
+    image: "insights-hero",
     label: "Research insights",
   },
   "privacy-policy": {
@@ -150,9 +145,9 @@ export default async function InteriorPage({ params }: Route) {
         text={service?.summary || article?.text || landing!.text}
         image={
           service
-            ? servicePhotos[serviceIndex]
+            ? `service-${serviceIndex}-hero`
             : article
-              ? articlePhotos[articleIndex]
+              ? `article-${articleIndex}-hero`
               : landing!.image
         }
         category={
@@ -176,7 +171,7 @@ export default async function InteriorPage({ params }: Route) {
           <section className="section wrap editorial-split">
             <Reveal>
               <p className="eyebrow">A CLOSER LOOK</p>
-              <h2>Research with a purpose.</h2>
+              <h2>Service Overview</h2>
               <p>{service.intro}</p>
               <Link
                 href={`/contact?service=${service.slug}`}
@@ -187,10 +182,10 @@ export default async function InteriorPage({ params }: Route) {
             </Reveal>
             <Reveal delay={0.1}>
               <MovingPhoto
-                src={`/images/${serviceIndex === 5 ? "laboratory" : "workshop"}.webp`}
+                src={`/images/service-${serviceIndex}-detail.webp`}
                 alt={
                   serviceIndex === 5
-                    ? "Laboratory research environment"
+                    ? "Healthcare research environment"
                     : "A research team discussing the study approach"
                 }
               />
@@ -201,7 +196,7 @@ export default async function InteriorPage({ params }: Route) {
               <Reveal className="section-heading">
                 <div>
                   <p className="eyebrow">STUDY CAPABILITIES</p>
-                  <h2>Built around your brief.</h2>
+                  <h2>Research Methods & Capabilities</h2>
                 </div>
                 <p>
                   Agree the methods, audience and deliverables that your
@@ -238,7 +233,7 @@ export default async function InteriorPage({ params }: Route) {
                   <Reveal key={related.slug} delay={offset * 0.08}>
                     <PhotoCard
                       href={`/services/${related.slug}`}
-                      image={servicePhotos[index]}
+                      image={`service-${serviceIndex}-related-${offset - 1}`}
                       title={related.name}
                       text={related.summary}
                     />
@@ -256,7 +251,7 @@ export default async function InteriorPage({ params }: Route) {
             <Reveal>
               <article className="story">
                 <p className="eyebrow">{article.category}</p>
-                <h2>Putting the idea into practice.</h2>
+                <h2>Research Applications</h2>
                 {article.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -267,7 +262,7 @@ export default async function InteriorPage({ params }: Route) {
             </Reveal>
             <Reveal className="article-aside" delay={0.12}>
               <MovingPhoto
-                src="/images/workshop.webp"
+                src={`/images/article-${articleIndex}-aside.webp`}
                 alt="Colleagues exploring a research question"
               />
               <h3>A question worth exploring?</h3>
@@ -282,17 +277,17 @@ export default async function InteriorPage({ params }: Route) {
           <section className="section soft-section">
             <div className="wrap">
               <Reveal className="section-heading">
-                <h2>Keep exploring.</h2>
+                <h2>Related Research Topics</h2>
               </Reveal>
               <div className="two-photo-grid">
                 {articles
                   .filter((item) => item.slug !== article.slug)
                   .slice(0, 2)
-                  .map((item) => (
+                  .map((item, relatedIndex) => (
                     <Reveal key={item.slug}>
                       <PhotoCard
                         href={`/insights/${item.slug}`}
-                        image={articlePhotos[articles.indexOf(item)]}
+                        image={`article-${articleIndex}-related-${relatedIndex}`}
                         title={item.name}
                         text={item.text}
                         category={item.category}
@@ -311,7 +306,7 @@ export default async function InteriorPage({ params }: Route) {
           <Reveal className="section-heading">
             <div>
               <p className="eyebrow">OUR CAPABILITIES</p>
-              <h2>From listening to understanding.</h2>
+              <h2>Qualitative, Quantitative & Analytical Services</h2>
             </div>
             <p>
               Combine services or choose focused support at the stage you need.
@@ -322,7 +317,7 @@ export default async function InteriorPage({ params }: Route) {
               <Reveal key={item.slug} delay={(index % 2) * 0.1}>
                 <PhotoCard
                   href={`/services/${item.slug}`}
-                  image={servicePhotos[index]}
+                  image={`directory-service-${index}`}
                   title={item.name}
                   text={item.summary}
                   action="Explore Service"
@@ -369,7 +364,7 @@ export default async function InteriorPage({ params }: Route) {
           <section className="section wrap">
             <Reveal className="center-heading">
               <p className="eyebrow">FROM BRIEF TO FINDINGS</p>
-              <h2>Considered at every stage.</h2>
+              <h2>A Structured Research Process</h2>
               <p>
                 Each stage connects the business question to the evidence your
                 team can act on.
@@ -396,7 +391,7 @@ export default async function InteriorPage({ params }: Route) {
             <div className="wrap editorial-split">
               <Reveal>
                 <p className="eyebrow">QUALITY THROUGHOUT</p>
-                <h2>Confidence comes from care.</h2>
+                <h2>Data Quality & Confidentiality</h2>
                 <p>
                   Set screening criteria before recruitment, monitor fieldwork
                   as it happens and explain the limits of the evidence alongside
@@ -408,7 +403,7 @@ export default async function InteriorPage({ params }: Route) {
               </Reveal>
               <Reveal>
                 <MovingPhoto
-                  src="/images/analytics.webp"
+                  src="/images/methodology-detail.webp"
                   alt="Research data prepared for analysis"
                 />
               </Reveal>
@@ -447,7 +442,7 @@ export default async function InteriorPage({ params }: Route) {
           <section className="section wrap editorial-split">
             <Reveal>
               <p className="eyebrow">WHO WE ARE</p>
-              <h2>Curiosity with a clear purpose.</h2>
+              <h2>Independent Research & Analysis</h2>
               <p>
                 VMH Group brings together qualitative research, survey
                 fieldwork, audience recruitment and analysis. We help you decide
@@ -464,7 +459,7 @@ export default async function InteriorPage({ params }: Route) {
             </Reveal>
             <Reveal>
               <MovingPhoto
-                src="/images/interview.webp"
+                src="/images/about-detail-0.webp"
                 alt="Professionals listening and exchanging perspectives"
               />
             </Reveal>
@@ -473,7 +468,7 @@ export default async function InteriorPage({ params }: Route) {
             <div className="wrap">
               <Reveal className="center-heading">
                 <p className="eyebrow">HOW WE WORK</p>
-                <h2>A thoughtful research partner.</h2>
+                <h2>Quality, Integrity & Client Service</h2>
               </Reveal>
               <div className="method-grid">
                 {[
@@ -507,13 +502,13 @@ export default async function InteriorPage({ params }: Route) {
           <section className="section wrap editorial-split reverse-split">
             <Reveal>
               <MovingPhoto
-                src="/images/collaboration.webp"
+                src="/images/about-detail-1.webp"
                 alt="A team combining different perspectives"
               />
             </Reveal>
             <Reveal>
               <p className="eyebrow">PERSPECTIVES THAT MATTER</p>
-              <h2>Your audience. In context.</h2>
+              <h2>Our Vision</h2>
               <p>
                 From everyday consumer choices to specialist professional
                 decisions, research becomes more useful when it reflects the

@@ -1,24 +1,28 @@
 export const servicePhotos = [
-  "interview",
-  "collaboration",
-  "technology",
-  "fieldwork",
-  "analytics",
-  "healthcare",
-  "consumer",
-  "analytics",
+  "home-service-0",
+  "home-service-1",
+  "home-service-2",
+  "home-service-3",
+  "home-service-4",
+  "home-service-5",
+  "home-service-6",
+  "home-service-7",
 ];
-
 export const articlePhotos = [
-  "collaboration",
-  "interview",
-  "analytics",
-  "fieldwork",
+  "directory-article-0",
+  "directory-article-1",
+  "directory-article-2",
+  "directory-article-3",
 ];
-export const processPhotos = ["workshop", "research", "fieldwork", "analytics"];
+export const processPhotos = [
+  "process-0",
+  "process-1",
+  "process-2",
+  "process-3",
+];
 export const industryPhotos = [
-  "consumer",
-  "collaboration",
-  "healthcare",
-  "technology",
+  "industry-0",
+  "industry-1",
+  "industry-2",
+  "industry-3",
 ];

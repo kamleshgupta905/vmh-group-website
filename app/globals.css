@@ -2091,3 +2091,37 @@ h2 em {
     transform: none;
   }
 }
+
+/* Established business typography with comfortable reading proportions. */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.new-hero h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.1;
+}
+.page-hero-copy h1 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.eyebrow {
+  letter-spacing: 0.09em;
+}
+@media (max-width: 750px) {
+  .new-hero h1 {
+    font-size: clamp(3rem, 9vw, 4.7rem);
+  }
+}
