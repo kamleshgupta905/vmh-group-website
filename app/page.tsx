@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageMetadata } from "./seo";
 import Link from "next/link";
 import { Check, Globe2, UsersRound, ShieldCheck } from "lucide-react";
 import { CallToAction } from "./call-to-action";
@@ -6,7 +7,11 @@ import { Reveal, MovingPhoto } from "./motion";
 import { ServiceExplorer } from "./service-explorer";
 import { articles } from "./content";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMetadata(
+  "Global Market Research Services",
+  "VMH Groups Market Research provides qualitative studies, audience panels, CATI, CAWI, healthcare research, mystery audits and analytics.",
+  "/",
+);
 const articlePhotos = ["home-insight-0", "home-insight-1", "home-insight-2"];
 
 export default function Home() {
@@ -26,9 +31,9 @@ export default function Home() {
               planning.
             </p>
             <p className="hero-detail">
-              VMH Group combines qualitative and quantitative methods with
-              audience research and analysis to help businesses understand
-              customers, markets and opportunities.
+              VMH Groups Market Research combines qualitative and quantitative
+              methods with audience research and analysis to help businesses
+              understand customers, markets and opportunities.
             </p>
             <div className="actions">
               <Link href="/contact" className="button primary">
@@ -131,7 +136,7 @@ export default function Home() {
             <span className="photo-accent" aria-hidden="true" />
           </Reveal>
           <Reveal className="difference-copy">
-            <p className="eyebrow">THE VMH GROUP PERSPECTIVE</p>
+            <p className="eyebrow">THE VMH GROUPS MARKET RESEARCH</p>
             <h2>
               Research quality.
               <br />
@@ -166,7 +171,7 @@ export default function Home() {
               </div>
             </div>
             <Link href="/about" className="text-link">
-              Get to Know VMH Group
+              Get to Know VMH Groups Market Research
             </Link>
           </Reveal>
         </div>

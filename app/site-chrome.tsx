@@ -9,15 +9,22 @@ import { services } from "./content";
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="VMH Group home">
+    <Link
+      href="/"
+      className="brand"
+      aria-label="VMH Groups Market Research home"
+    >
       <Image
-        className="brand-logo"
-        src="/images/vmh-logo.png"
-        alt="VMH Group"
-        width={360}
-        height={180}
+        className="company-symbol"
+        src="/images/company-symbol.png"
+        alt=""
+        width={64}
+        height={64}
         priority
       />
+      <span className="company-wordmark">
+        VMH Groups <span>Market Research</span>
+      </span>
     </Link>
   );
 }
@@ -32,12 +39,6 @@ export function Header() {
   }, [pathname]);
   return (
     <header className="site-header">
-      <div className="utility">
-        <div className="wrap utility-inner">
-          <span>Global Market Research &amp; Insights</span>
-          <Link href="/contact?type=panel">Join Our Panel</Link>
-        </div>
-      </div>
       <div
         className="wrap nav-bar"
         onKeyDown={(event) => {

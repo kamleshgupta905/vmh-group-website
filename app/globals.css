@@ -946,7 +946,7 @@ a.article-card:hover {
   }
 }
 
-/* VMH Group visual direction */
+/* VMH Groups Market Research visual direction */
 :root {
   --ink: #152b49;
   --ink-deep: #092950;
@@ -2123,5 +2123,187 @@ h3,
 @media (max-width: 750px) {
   .new-hero h1 {
     font-size: clamp(3rem, 9vw, 4.7rem);
+  }
+}
+
+/* Full company wordmark and redesigned footer. */
+.site-header {
+  top: 0;
+}
+.site-header .nav-bar {
+  min-height: 88px;
+}
+.site-header .brand,
+.site-footer .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.company-symbol {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex: none;
+}
+.company-wordmark {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.32rem;
+  line-height: 1.17;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #112b50;
+}
+.company-wordmark > span {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  margin-top: 3px;
+}
+.site-footer {
+  background: #f7f9fc;
+  border-top: 3px solid #e92d3d;
+  color: #183352;
+  padding-block: 4.2rem 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.2fr 0.65fr 1.5fr;
+  gap: 3.5rem;
+  padding-bottom: 3.7rem;
+}
+.footer-identity > p {
+  color: #58697d;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  max-width: 290px;
+  margin-top: 1.4rem;
+}
+.footer-contact {
+  display: inline-block;
+  color: #0056b8;
+  font-weight: 600;
+  margin-top: 1.1rem;
+  border-bottom: 1px solid #b7cae3;
+  padding-bottom: 3px;
+}
+.site-footer h2 {
+  font-size: 0.94rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin-bottom: 1.3rem;
+  font-weight: 700;
+}
+.footer-company {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.footer-company h2 {
+  margin-bottom: 0.65rem;
+}
+.footer-capabilities > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1.8rem;
+}
+.footer-company a,
+.footer-capabilities a {
+  color: #52647a;
+  font-size: 0.91rem;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+.site-footer a:hover {
+  color: #0056b8;
+}
+.footer-base {
+  border-top: 1px solid #dce4ee;
+  padding-block: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  font-size: 0.79rem;
+  color: #5a6c83;
+}
+.footer-base nav {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  flex: none;
+}
+@media (max-width: 1000px) {
+  .footer-main {
+    gap: 2rem;
+    grid-template-columns: 1fr 0.6fr 1.3fr;
+  }
+  .company-wordmark {
+    font-size: 1.17rem;
+  }
+  .company-wordmark > span {
+    font-size: 0.84rem;
+  }
+  .company-symbol {
+    width: 48px;
+    height: 48px;
+  }
+  .footer-capabilities > div {
+    gap: 0.8rem 1rem;
+  }
+}
+@media (max-width: 850px) {
+  .site-header {
+    top: 0;
+  }
+  .site-header .nav-bar {
+    min-height: 78px;
+  }
+  .nav-links.is-open {
+    max-height: calc(100dvh - 78px);
+  }
+  .site-footer {
+    padding-top: 3rem;
+  }
+  .footer-main {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.2rem;
+  }
+  .footer-identity {
+    grid-column: 1/-1;
+  }
+  .footer-identity > p {
+    max-width: 30rem;
+  }
+  .footer-base {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 500px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-bottom: 2.4rem;
+  }
+  .footer-identity {
+    grid-column: auto;
+  }
+  .footer-capabilities > div {
+    gap: 0.75rem 1rem;
+  }
+  .site-footer .company-wordmark {
+    font-size: 1.25rem;
+  }
+  .site-footer .company-wordmark > span {
+    font-size: 0.92rem;
+  }
+  .footer-base {
+    font-size: 0.78rem;
+  }
+  .company-wordmark {
+    font-size: 1.2rem;
   }
 }

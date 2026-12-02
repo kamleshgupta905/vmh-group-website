@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata, JsonLd, companyName } from "../seo";
+import { siteUrl } from "../content";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Check, Compass, ShieldCheck, UsersRound } from "lucide-react";
@@ -10,10 +12,10 @@ import { articlePhotos, industryPhotos, processPhotos } from "../visuals";
 
 const pages = {
   about: {
-    title: "About VMH Group",
+    title: "About VMH Groups Market Research",
     text: "We help teams make decisions with research designed around their audiences, questions and markets.",
     image: "about-hero",
-    label: "About VMH Group",
+    label: "About VMH Groups Market Research",
   },
   services: {
     title: "Market Research Services",
@@ -47,7 +49,7 @@ const pages = {
   },
   "terms-and-conditions": {
     title: "Website terms",
-    text: "This site describes VMH Group’s market research capabilities and lets you prepare a project brief.",
+    text: "This site describes VMH Groups Market Research’s market research capabilities and lets you prepare a project brief.",
     image: "",
     label: "Website terms",
   },
@@ -91,11 +93,22 @@ function resolvePage(parts: string[]) {
 export async function generateMetadata({ params }: Route): Promise<Metadata> {
   const { slug } = await params;
   const { landing, service, article } = resolvePage(slug);
-  return {
-    title: landing?.label || service?.name || article?.name,
-    description: landing?.text || service?.summary || article?.text,
-    alternates: { canonical: `/${slug.join("/")}` },
-  };
+  const title =
+    slug[0] === "about"
+      ? "About Us"
+      : landing?.label || service?.name || article?.name;
+  if (!title) return {};
+  const image = service
+    ? `service-${services.indexOf(service)}-hero`
+    : article
+      ? `article-${articles.indexOf(article)}-hero`
+      : landing?.image || "home-hero-inset";
+  return pageMetadata(
+    title,
+    landing?.text || service?.summary || article?.text || "",
+    `/${slug.join("/")}`,
+    image,
+  );
 }
 
 export default async function InteriorPage({ params }: Route) {
@@ -109,10 +122,67 @@ export default async function InteriorPage({ params }: Route) {
   const serviceIndex = service ? services.indexOf(service) : 0;
   const articleIndex = article ? articles.indexOf(article) : 0;
 
+  const pageUrl = new URL(`/${slug.join("/")}`, siteUrl).href;
+  const pageTitle = service?.name || article?.name || landing!.title;
+  const crumbs = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+    ...(service || article
+      ? [
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: service ? "Research Services" : "Research Insights",
+            item: `${siteUrl}/${section}`,
+          },
+        ]
+      : []),
+    {
+      "@type": "ListItem",
+      position: service || article ? 3 : 2,
+      name: pageTitle,
+      item: pageUrl,
+    },
+  ];
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BreadcrumbList", itemListElement: crumbs },
+      {
+        "@type": article ? "Article" : "WebPage",
+        "@id": `${pageUrl}#page`,
+        url: pageUrl,
+        name: pageTitle,
+        ...(article
+          ? {
+              headline: article.name,
+              author: { "@id": `${siteUrl}/#organization` },
+              image: `${siteUrl}/images/article-${articleIndex}-hero.webp`,
+            }
+          : {}),
+        isPartOf: { "@id": `${siteUrl}/#website` },
+      },
+      ...(service
+        ? [
+            {
+              "@type": "Service",
+              name: service.name,
+              description: service.summary,
+              serviceType: service.name,
+              url: pageUrl,
+              provider: {
+                "@id": `${siteUrl}/#organization`,
+                name: companyName,
+              },
+            },
+          ]
+        : []),
+    ],
+  };
+
   if (legal && landing) {
     const legalText: Record<string, string> = {
       "privacy-policy":
-        "The brief builder uses the details you enter to prepare a file on your device. Where online delivery is enabled, submitting the form sends your details and brief to VMH Group so the team can respond. Please keep sensitive personal, patient or respondent information out of the brief.",
+        "The brief builder uses the details you enter to prepare a file on your device. Where online delivery is enabled, submitting the form sends your details and brief to VMH Groups Market Research so the team can respond. Please keep sensitive personal, patient or respondent information out of the brief.",
       "terms-and-conditions":
         "Service descriptions are for general information. The scope, timing, costs and research requirements for a specific project are agreed separately.",
       "cookie-policy":
@@ -140,6 +210,7 @@ export default async function InteriorPage({ params }: Route) {
 
   return (
     <>
+      <JsonLd data={pageSchema} />
       <PageHero
         title={service?.name || article?.name || landing!.title}
         text={service?.summary || article?.text || landing!.text}
@@ -444,10 +515,10 @@ export default async function InteriorPage({ params }: Route) {
               <p className="eyebrow">WHO WE ARE</p>
               <h2>Independent Research & Analysis</h2>
               <p>
-                VMH Group brings together qualitative research, survey
-                fieldwork, audience recruitment and analysis. We help you decide
-                which approach fits your question and turn the findings into
-                evidence you can use.
+                VMH Groups Market Research brings together qualitative research,
+                survey fieldwork, audience recruitment and analysis. We help you
+                decide which approach fits your question and turn the findings
+                into evidence you can use.
               </p>
               <p>
                 We cover consumer, business and healthcare audiences with

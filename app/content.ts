@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://vmh-group-tawny.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://vmhgroupsmr.com";
 export const description =
-  "VMH Group provides market research, audience panels, telephone and online surveys, healthcare studies, mystery audits and data analysis.";
+  "VMH Groups Market Research provides market research, audience panels, telephone and online surveys, healthcare studies, mystery audits and data analysis.";
 
 export const services = [
   {
@@ -21,7 +21,7 @@ export const services = [
     icon: AudioLines,
     summary: "Understand customer motivations, perceptions and unmet needs.",
     intro:
-      "Qualitative studies explore how people think and why they make decisions. VMH Group uses interviews, moderated discussions and observation to support concept development, brand strategy and customer experience research.",
+      "Qualitative studies explore how people think and why they make decisions. VMH Groups Market Research uses interviews, moderated discussions and observation to support concept development, brand strategy and customer experience research.",
     methods: [
       "Focus groups and individual depth interviews",
       "Ethnographic observation and diary studies",

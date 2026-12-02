@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { services } from "../../content";
 
-const serviceSlugs = new Set(["", "panel-interest", ...services.map(({ slug }) => slug)]);
+const serviceSlugs = new Set(["", ...services.map(({ slug }) => slug)]);
 const enquiry = z.object({
   name: z.string().trim().min(1).max(100),
   email: z.string().trim().email().max(254),
