@@ -16,7 +16,7 @@ export function pageMetadata(
     alt: `${title} — ${companyName}`,
   };
   return {
-    title,
+    title: { absolute: socialTitle },
     description,
     alternates: { canonical: url },
     openGraph: {
