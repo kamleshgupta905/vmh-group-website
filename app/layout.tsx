@@ -4,6 +4,7 @@ import { Footer } from "./footer";
 import { description, siteUrl } from "./content";
 import { companyName, JsonLd } from "./seo";
 import "./globals.css";
+import "./typography.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
