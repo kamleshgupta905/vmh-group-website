@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RecruitmentCapabilities } from "./recruitment-capabilities";
 import { pageMetadata } from "./seo";
 import Link from "next/link";
 import { Check, Globe2, UsersRound, ShieldCheck } from "lucide-react";
@@ -8,8 +9,8 @@ import { ServiceExplorer } from "./service-explorer";
 import { articles } from "./content";
 
 export const metadata = pageMetadata(
-  "Global Market Research Services",
-  "VMH Groups Market Research provides qualitative studies, audience panels, CATI, CAWI, healthcare research, mystery audits and analytics.",
+  "Participant Recruitment & AI-Enabled Research",
+  "Global B2B, B2C and healthcare participant recruitment, primary data collection, audience verification and AI-enabled research support.",
   "/",
 );
 const articlePhotos = ["home-insight-0", "home-insight-1", "home-insight-2"];
@@ -22,18 +23,18 @@ export default function Home() {
           <Reveal className="new-hero-copy">
             <p className="eyebrow">GLOBAL MARKET RESEARCH</p>
             <h1>
-              Market research.
+              Real people.
               <br />
-              <em>Informed decisions.</em>
+              <em>AI-enabled research.</em>
             </h1>
             <p className="hero-lead">
-              Research services for business growth, innovation and strategic
-              planning.
+              Participant recruitment and primary data collection for B2B, B2C
+              and healthcare research.
             </p>
             <p className="hero-detail">
-              VMH Groups Market Research combines qualitative and quantitative
-              methods with audience research and analysis to help businesses
-              understand customers, markets and opportunities.
+              We work with research organisations and businesses globally,
+              connecting studies with real-world participants, specialist
+              audiences and AI-enabled research support.
             </p>
             <div className="actions">
               <Link href="/contact" className="button primary">
@@ -68,6 +69,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <RecruitmentCapabilities />
       <section className="section wrap solutions-section">
         <Reveal className="center-heading">
           <p className="eyebrow">RESEARCH THAT FITS</p>

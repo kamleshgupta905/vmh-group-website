@@ -10,9 +10,10 @@ export function Footer() {
         <div className="footer-main">
           <div className="footer-identity">
             <Brand />
+            <p className="footer-company-name">{companyName}</p>
             <p>
-              Market research, fieldwork and analysis that bring your business
-              decisions into focus.
+              Participant recruitment, primary data collection and AI-enabled
+              research support for B2B, B2C and healthcare audiences.
             </p>
             <Link href="/contact" className="footer-contact">
               Discuss Your Research
@@ -27,6 +28,9 @@ export function Footer() {
             <Link href="/industries">Industries</Link>
             <Link href="/methodology">Our Methodology</Link>
             <Link href="/insights">Research Insights</Link>
+            <Link href="/services#specialist-recruitment">
+              Recruitment &amp; AI Research
+            </Link>
             <Link href="/contact">Contact</Link>
           </nav>
           <nav

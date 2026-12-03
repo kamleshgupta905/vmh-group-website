@@ -12,7 +12,7 @@ import {
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vmhgroupsmr.com";
 export const description =
-  "VMH Groups Market Research provides market research, audience panels, telephone and online surveys, healthcare studies, mystery audits and data analysis.";
+  "VMH Groups Market Research provides global participant recruitment, primary data collection and AI-enabled research support across B2B, B2C and healthcare audiences.";
 
 export const services = [
   {
@@ -21,11 +21,11 @@ export const services = [
     icon: AudioLines,
     summary: "Understand customer motivations, perceptions and unmet needs.",
     intro:
-      "Qualitative studies explore how people think and why they make decisions. VMH Groups Market Research uses interviews, moderated discussions and observation to support concept development, brand strategy and customer experience research.",
+      "We recruit respondents for in-depth interviews, focus groups, video interviews and audio responses. Our qualitative recruitment supports conventional and AI-assisted research workflows, with screening matched to each study’s audience and eligibility criteria.",
     methods: [
-      "Focus groups and individual depth interviews",
-      "Ethnographic observation and diary studies",
-      "Concept, messaging and brand perception research",
+      "Respondent recruitment for focus groups and IDIs",
+      "Participants for recorded video and audio research",
+      "Recruitment for AI-assisted qualitative studies",
     ],
   },
   {
@@ -34,7 +34,7 @@ export const services = [
     icon: UsersRound,
     summary: "Recruit profiled audiences for surveys and tracking studies.",
     intro:
-      "Panel research brings together respondents selected against the study criteria. Use consumer, B2B or specialist panels for product feedback, audience segmentation and repeated measurement across markets.",
+      "We connect research organisations and businesses with consumers, healthcare professionals and B2B decision-makers. Recruitment covers C-suite executives, business owners, senior management, department heads, procurement professionals and industry specialists, based on the brief.",
     methods: [
       "Audience profiling, screening and quota design",
       "Cross-sectional and longitudinal panel surveys",
@@ -47,7 +47,7 @@ export const services = [
     icon: Globe2,
     summary: "Design and run online studies across markets and languages.",
     intro:
-      "Online research combines questionnaire development, digital survey hosting and fieldwork management. Define the sample, test the survey logic and monitor responses before cleaning and analysing the collected data.",
+      "We recruit participants for online surveys, interactive studies, video interviews and audio-response research. Study requirements guide audience sourcing, screening and primary data collection across B2B, B2C and healthcare audiences.",
     methods: [
       "Survey programming and multilingual questionnaire design",
       "Digital fieldwork and response monitoring",
@@ -86,11 +86,11 @@ export const services = [
     icon: HeartPulse,
     summary: "Understand patients, practitioners and healthcare markets.",
     intro:
-      "Healthcare research covers patient experiences, healthcare professional perspectives and pharmaceutical or medical device markets. Studies are designed around relevant participant criteria, consent and confidential handling of research information.",
+      "We recruit doctors, specialists, nurses, pharmacists, allied healthcare professionals and other medical decision-makers for research. Screening and validation reflect professional roles, study-specific eligibility and the audience expertise required.",
     methods: [
-      "Patient experience and satisfaction studies",
-      "Healthcare professional interviews and surveys",
-      "Pharmaceutical and medical device market research",
+      "Recruitment of doctors, specialists, nurses and pharmacists",
+      "Access to allied healthcare professionals and medical decision-makers",
+      "Study-specific screening and professional audience verification",
     ],
   },
   {
@@ -147,11 +147,11 @@ export const industries = [
   },
   {
     name: "Business-to-business",
-    text: "Interview decision-makers, map buying criteria and find out where sales journeys become difficult.",
+    text: "Recruit C-suite executives, business owners, senior managers, department heads, procurement professionals and industry-specific experts.",
   },
   {
     name: "Healthcare & life sciences",
-    text: "Study patient experiences and professional perspectives with study-specific screening and confidentiality.",
+    text: "Recruit doctors, specialists, nurses, pharmacists, allied healthcare professionals and medical decision-makers, with study-specific screening.",
   },
   {
     name: "Technology & digital services",
@@ -201,3 +201,53 @@ export const articles = [
     ],
   },
 ];
+
+export const recruitmentCapabilities = [
+  {
+    id: "healthcare-professionals",
+    title: "Healthcare Professionals",
+    text: "Recruitment of doctors, specialists, nurses, pharmacists, allied healthcare professionals and other medical decision-makers.",
+    details: [
+      "Professional audiences matched to the study brief",
+      "Screening against relevant roles and eligibility",
+    ],
+  },
+  {
+    id: "b2b-decision-makers",
+    title: "B2B Decision-Makers",
+    text: "Access to C-suite executives, business owners, senior management, department heads, procurement professionals and industry-specific experts.",
+    details: [
+      "Recruitment by professional role and responsibilities",
+      "Industry experience aligned with the research objective",
+    ],
+  },
+  {
+    id: "ai-enabled-research",
+    title: "AI-Enabled Research Support",
+    text: "Participant recruitment for AI-moderated interviews, conversational research, interactive studies and AI-assisted qualitative research.",
+    details: [
+      "Real-world participants for AI-driven human behaviour studies",
+      "Recruitment support for your chosen research workflow",
+    ],
+  },
+  {
+    id: "recorded-research",
+    title: "Recorded Quantitative & Qualitative Research",
+    text: "Respondent recruitment for online surveys, video interviews, audio responses, in-depth interviews, focus groups and other research formats.",
+    details: [
+      "Participants sourced around the selected research format",
+      "Primary data collection support across audiences and markets",
+    ],
+  },
+  {
+    id: "audience-verification",
+    title: "Specialist Audience Verification",
+    text: "Screening and validation based on professional roles, industry experience, job responsibilities and study-specific eligibility criteria.",
+    details: [
+      "Audience suitability reviewed against the agreed criteria",
+      "Specialist recruitment aligned with project requirements",
+    ],
+  },
+];
+export const globalCoverage =
+  "We support studies across North America, Europe, APAC, the Middle East and LATAM through our panel resources and established international partner network.";

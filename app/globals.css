@@ -2307,3 +2307,122 @@ h3,
     font-size: 1.2rem;
   }
 }
+
+/* Full supplied-logo lockup and client recruitment capabilities. */
+.site-header .brand,
+.site-footer .brand {
+  gap: 0;
+}
+.supplied-logo {
+  display: block;
+  width: 174px;
+  height: 84px;
+  object-fit: contain;
+}
+.site-footer .supplied-logo {
+  width: 185px;
+  height: 92px;
+}
+.site-footer .footer-company-name {
+  margin-top: 0.7rem;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #183352;
+}
+.recruitment-section {
+  background: #f2f6fc;
+  scroll-margin-top: 100px;
+}
+.recruitment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.recruitment-grid > div:last-child {
+  grid-column: 1/-1;
+}
+.recruitment-card {
+  height: 100%;
+  background: white;
+  border: 1px solid #dae4f3;
+  border-radius: 12px;
+  padding: 2rem;
+  scroll-margin-top: 110px;
+}
+.recruitment-card > svg {
+  color: #0056b8;
+  margin-bottom: 1.15rem;
+}
+.recruitment-card h3 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.recruitment-card p {
+  color: #52647a;
+  margin-top: 0.8rem;
+  font-size: 0.97rem;
+  line-height: 1.75;
+}
+.recruitment-card ul {
+  color: #52647a;
+  padding-left: 1.2rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+.recruitment-card li + li {
+  margin-top: 0.35rem;
+}
+.ai-capability {
+  border-top: 3px solid #0056b8;
+}
+.recruitment-coverage {
+  margin-top: 2.5rem;
+  border-top: 1px solid #d4dfef;
+  padding-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 4rem;
+}
+.recruitment-coverage h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+.recruitment-coverage .eyebrow {
+  margin-bottom: 0.8rem;
+}
+.recruitment-coverage p:not(.eyebrow) {
+  color: #52647a;
+  line-height: 1.8;
+}
+.recruitment-coverage .button {
+  margin-top: 1.1rem;
+}
+.mega .specialist-menu-link {
+  grid-column: 1/-1;
+  color: #0056b8;
+  font-weight: 700;
+  border-bottom: 1px solid #dce5f1;
+  border-radius: 0;
+  padding-bottom: 0.8rem;
+}
+@media (max-width: 750px) {
+  .recruitment-grid,
+  .recruitment-coverage {
+    grid-template-columns: 1fr;
+  }
+  .recruitment-grid > div:last-child {
+    grid-column: auto;
+  }
+  .recruitment-card {
+    padding: 1.5rem;
+  }
+  .recruitment-coverage {
+    gap: 2rem;
+  }
+  .supplied-logo {
+    width: 150px;
+    height: 72px;
+  }
+}

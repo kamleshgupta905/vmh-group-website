@@ -15,16 +15,13 @@ export function Brand() {
       aria-label="VMH Groups Market Research home"
     >
       <Image
-        className="company-symbol"
-        src="/images/company-symbol.png"
-        alt=""
-        width={64}
-        height={64}
+        className="supplied-logo"
+        src="/images/vmh-logo.png"
+        alt="VMH Groups Market Research"
+        width={360}
+        height={180}
         priority
       />
-      <span className="company-wordmark">
-        VMH Groups <span>Market Research</span>
-      </span>
     </Link>
   );
 }
@@ -73,6 +70,16 @@ export function Header() {
             </button>
             {solutions && (
               <div className="mega" id="solutions-menu">
+                <Link
+                  className="specialist-menu-link"
+                  href="/services#specialist-recruitment"
+                  onClick={() => {
+                    setSolutions(false);
+                    setOpen(false);
+                  }}
+                >
+                  Participant Recruitment &amp; AI Research
+                </Link>
                 {services.map(({ slug, name }) => (
                   <Link
                     key={slug}

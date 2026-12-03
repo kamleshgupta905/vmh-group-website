@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RecruitmentCapabilities } from "../recruitment-capabilities";
 import { pageMetadata, JsonLd, companyName } from "../seo";
 import { siteUrl } from "../content";
 import Link from "next/link";
@@ -13,13 +14,13 @@ import { articlePhotos, industryPhotos, processPhotos } from "../visuals";
 const pages = {
   about: {
     title: "About VMH Groups Market Research",
-    text: "We help teams make decisions with research designed around their audiences, questions and markets.",
+    text: "We work with research organisations and businesses globally, providing participant recruitment and primary data collection across B2B, B2C and healthcare audiences.",
     image: "about-hero",
     label: "About VMH Groups Market Research",
   },
   services: {
     title: "Market Research Services",
-    text: "Explore ways to recruit, listen, measure and interpret evidence across markets.",
+    text: "Participant recruitment, specialist audience verification and primary data collection for conventional and AI-enabled research workflows.",
     image: "directory-hero",
     label: "Research services",
   },
@@ -373,6 +374,9 @@ export default async function InteriorPage({ params }: Route) {
       )}
 
       {landing && section === "services" && (
+        <RecruitmentCapabilities detailed />
+      )}
+      {landing && section === "services" && (
         <section className="section wrap">
           <Reveal className="section-heading">
             <div>
@@ -399,6 +403,7 @@ export default async function InteriorPage({ params }: Route) {
         </section>
       )}
 
+      {landing && section === "about" && <RecruitmentCapabilities />}
       {landing && section === "industries" && (
         <section className="section wrap industry-stories">
           {industries.map((industry, index) => (
@@ -515,14 +520,16 @@ export default async function InteriorPage({ params }: Route) {
               <p className="eyebrow">WHO WE ARE</p>
               <h2>Independent Research & Analysis</h2>
               <p>
-                VMH Groups Market Research brings together qualitative research,
-                survey fieldwork, audience recruitment and analysis. We help you
-                decide which approach fits your question and turn the findings
-                into evidence you can use.
+                VMH Groups Market Research works with research organisations and
+                businesses globally. We provide participant recruitment,
+                specialist audience access and primary data collection across
+                B2B, B2C and healthcare audiences.
               </p>
               <p>
-                We cover consumer, business and healthcare audiences with
-                study-specific screening and checks throughout fieldwork.
+                Our capabilities support online surveys, recorded video and
+                audio interviews, IDIs, focus groups, conversational research
+                and AI-assisted qualitative studies, with audience screening
+                aligned to the brief.
               </p>
               <Link href="/services" className="button primary">
                 Discover Our Services

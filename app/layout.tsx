@@ -51,7 +51,7 @@ const schema = {
       description,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/images/company-symbol.png`,
+        url: `${siteUrl}/images/vmh-logo.png`,
       },
     },
     {
